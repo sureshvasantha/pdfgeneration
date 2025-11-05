@@ -68,7 +68,7 @@ pdfgeneration/
    ```bash
    cd freelance-mock-api
    npm install
-   npm start
+   npm run start:json
    ```
    The mock server will run on port 3001
 
