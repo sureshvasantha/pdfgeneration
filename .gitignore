@@ -1,0 +1,5 @@
+.vscode/
+target/
+/**/*.gz
+*.log
+/**/node_modules/

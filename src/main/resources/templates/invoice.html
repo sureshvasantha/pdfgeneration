@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Invoice</title>
+  <meta name="description" content="Invoice Document"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      font-size: 14px;
+      background: #f7fafe;
+      color: #21253c;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 0 30px 0;
+    }
+    .main-title {
+      font-size: 2.15rem;
+      font-weight: bold;
+      color: #4074f8;
+      padding-left: 30px;
+      margin-top: 10px;
+      margin-bottom: 26px;
+    }
+    .meta-section {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(40, 80, 140, 0.06);
+      margin: 0 30px 22px 30px;
+      padding: 24px 35px 8px 35px;
+    }
+    .meta-list {
+      flex: 2;
+      min-width: 240px;
+    }
+    .meta-list div {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .meta-list span.label {
+      color: #2360d2;
+      font-weight: 600;
+      display: inline-block;
+      width: 110px;
+    }
+    .meta-list span.value {
+      color: #21253c;
+    }
+    .extra-space {
+      min-width: 40px;
+    }
+    .info-section {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 0 30px 18px 30px;
+    }
+    .info-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(40, 80, 140, 0.075);
+      flex: 1;
+      min-width: 320px;
+      padding: 14px 26px 10px 26px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+    .info-card b {
+      color: #2360d2;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      display: block;
+      font-weight: 700;
+      border-bottom: 1.5px solid #eef4fc;
+      padding-bottom: 7px;
+    }
+    .info-card div {
+      font-size: 15px;
+      color: #333d5c;
+      margin-bottom: 3px;
+    }
+    .items-table-section {
+      margin: 0 30px 0 30px;
+      background: #fff;
+      border-radius: 10px 10px 0 0;
+      box-shadow: 0 1px 2px rgba(44, 80, 140, 0.03);
+    }
+    table.items {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+    }
+    thead th {
+      background: #eef4fc;
+      color: #314273;
+      font-size: 15px;
+      font-weight: 600;
+      border-bottom: 1.5px solid #e5e7eb;
+      border-top: none;
+      padding: 14px 12px;
+      text-align: left;
+    }
+    thead th.right { text-align: right; }
+    tbody tr { border-bottom: 1px solid #e5e7eb; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 13px 12px;
+      font-size: 15px;
+      color: #38496b;
+      background: #fff;
+      vertical-align: middle;
+    }
+    td.right { text-align: right; }
+    .summary-section {
+      width: 1120px;
+      /* width: 100%; */
+      background: #fff;
+      display: flex;
+      flex-direction: row-reverse;
+      justify-self: flex-end;
+      align-items: flex-end;
+      border-radius: 0 0 10px 10px;
+      margin: 0 30px 16px 30px;
+      box-shadow: 0 1px 3px rgba(44, 80, 140, 0.06);
+      min-height: 78px; 
+    }
+    .summary-table {
+      min-width: 330px;
+      font-size: 15px;
+      color: #38496b;
+    }
+    .summary-table td {
+      padding: 6.5px 15px;
+      text-align: right;
+      border: none;
+    }
+    .summary-table tr:last-child td {
+      font-size: 19px;
+      font-weight: 600;
+      color: #2360d2;
+    }
+    .terms-section {
+       page-break-inside: avoid;
+  break-inside: avoid;
+      background: #fff;
+      border-radius: 10px;
+      margin: 0 30px;
+      box-shadow: 0 1px 3px rgba(40, 80, 140, 0.055);
+      padding: 26px 36px 18px 36px;
+      font-size: 13px;
+      color: #293355;
+      margin-top: 24px;
+    }
+    .terms-section h4 {
+      font-size: 15px;
+      color: #222;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 8px;
+      font-weight: 700;
+      padding-bottom: 6px;
+    }
+    .terms-section ol {
+      margin-top: 0;
+      padding-left: 18px;
+    }
+    .terms-section li { margin-bottom: 5px; text-align: justify; }
+    .terms-section p {
+      margin-top: 10px;
+      font-style: italic;
+      color: #3862b0;
+    }
+    .page-break {
+  page-break-before: always;
+  break-before: page;
+}
+    @media (max-width: 860px) {
+      .meta-section, .info-section, .items-table-section, .summary-section, .terms-section {
+        margin: 18px 4px;
+        padding-left: 8px; padding-right: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="main-title">Invoice</div>
+
+    <div class="meta-section">
+      <div class="meta-list">
+        <div><span class="label">Invoice #</span> <span class="value" th:text="${invoice.invoiceNumber}"></span></div>
+        <div><span class="label">PO #</span> <span class="value" th:text="${invoice.poNumber}"></span></div>
+        <div><span class="label">Invoice Date</span> <span class="value" th:text="${invoice.invoiceDate}"></span></div>
+        <div><span class="label">Due Date</span> <span class="value" th:text="${invoice.dueDate}"></span></div>
+        <div><span class="label">Currency</span> <span class="value" th:text="${invoice.currency}"></span></div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-card">
+        <b>Client</b>
+        <div th:text="${invoice.clientName}"></div>
+      </div>
+      <div class="info-card">
+        <b>Company</b>
+        <div th:text="${invoice.companyName}"></div>
+      </div>
+    </div>
+
+    <div class="items-table-section">
+      <table class="items">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th class="right">Qty</th>
+            <th class="right">Unit Price</th>
+            <th class="right">Tax %</th>
+            <th class="right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="item : ${invoice.items}">
+            <td th:text="${item.description}"></td>
+            <td class="right" th:text="${item.quantity}"></td>
+            <td class="right" th:text="${item.unitPrice}"></td>
+            <td class="right" th:text="${item.taxRate}"></td>
+            <td class="right" th:text="${item.total}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <div class="summary-section">
+      <table class="summary-table">
+        <tr><td style="text-align:left;">Sub Total</td><td th:text="${invoice.subTotal}"></td></tr>
+        <tr><td style="text-align:left;">Tax</td><td th:text="${invoice.taxAmount}"></td></tr>
+        <tr><td style="text-align:left;"><b>Grand Total</b></td><td><b th:text="${invoice.grandTotal}"></b></td></tr>
+        <tr><td style="text-align:left;">Paid</td><td th:text="${invoice.amountPaid}"></td></tr>
+        <tr><td style="text-align:left;"><b>Balance Due</b></td><td><b th:text="${invoice.balanceDue}"></b></td></tr>
+      </table>
+    </div>
+
+    <div class="page-break"></div>
+  
+    <div class="terms-section">
+      <h4>Terms &amp; Conditions</h4>
+      <ol>
+        <li><strong>Payment Terms:</strong> Payment shall be made within 30 days from the invoice date unless otherwise agreed in writing.</li>
+        <li><strong>Delivery:</strong> All goods/services shall be delivered as per the mutually agreed schedule. Any delay must be communicated in advance.</li>
+        <li><strong>Taxes &amp; Duties:</strong> All applicable taxes, duties, or levies are the responsibility of the buyer unless explicitly mentioned otherwise.</li>
+        <li><strong>Quality &amp; Inspection:</strong> Goods supplied must meet the specifications mentioned in the purchase order. Non-compliant goods may be rejected or returned.</li>
+        <li><strong>Liability:</strong> The supplier's liability for defective goods or services shall be limited to the replacement or repair of the same.</li>
+        <li><strong>Cancellation:</strong> The purchaser reserves the right to cancel the order in case of non-compliance with terms, delayed delivery, or quality issues.</li>
+        <li><strong>Confidentiality:</strong> All information shared between parties shall be treated as confidential and not disclosed to any third party without consent.</li>
+        <li><strong>Governing Law:</strong> This order shall be governed by and interpreted in accordance with the laws of India. Any disputes will be subject to the jurisdiction of the courts in Chennai.</li>
+      </ol>
+      <p>*By accepting this Purchase Order / Invoice, the supplier agrees to the above terms and conditions.*</p>
+    </div>
+  </div>
+</body>
+</html>

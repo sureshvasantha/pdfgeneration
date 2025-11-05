@@ -1,0 +1,130 @@
+{
+  "purchaseOrders": [
+    {
+      "id": 1,
+      "poNumber": "PO-2025-001",
+      "clientName": "Acme Technologies Ltd",
+      "clientContact": "John Doe, john@acmetech.com",
+      "companyName": "Freelance Solutions Pvt Ltd",
+      "projectName": "AI Automation Platform",
+      "issueDate": "2025-10-25",
+      "deliveryDate": "2025-12-10",
+      "currency": "USD",
+      "paymentTerms": "Net 30 days",
+      "subTotal": 95000.00,
+      "taxAmount": 9500.00,
+      "grandTotal": 104500.00,
+      "items": [
+        {
+          "description": "AI Model Development",
+          "quantity": 1,
+          "unitPrice": 50000.00,
+          "taxRate": 10.00,
+          "total": 55000.00
+        },
+        {
+          "description": "Data Integration and API",
+          "quantity": 1,
+          "unitPrice": 45000.00,
+          "taxRate": 10.00,
+          "total": 49500.00
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "poNumber": "PO-2025-002",
+      "clientName": "BlueOcean Industries",
+      "clientContact": "Emily Carter, emily@blueocean.com",
+      "companyName": "Freelance Solutions Pvt Ltd",
+      "projectName": "Mobile ERP Development",
+      "issueDate": "2025-11-01",
+      "deliveryDate": "2026-01-15",
+      "currency": "EUR",
+      "paymentTerms": "Net 45 days",
+      "subTotal": 80000.00,
+      "taxAmount": 16000.00,
+      "grandTotal": 96000.00,
+      "items": [
+        {
+          "description": "Frontend Development (Angular)",
+          "quantity": 1,
+          "unitPrice": 40000.00,
+          "taxRate": 20.00,
+          "total": 48000.00
+        },
+        {
+          "description": "Backend Development (Spring Boot)",
+          "quantity": 1,
+          "unitPrice": 40000.00,
+          "taxRate": 20.00,
+          "total": 48000.00
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "id": 1,
+      "invoiceNumber": "INV-2025-001",
+      "poNumber": "PO-2025-001",
+      "clientName": "Acme Technologies Ltd",
+      "companyName": "Freelance Solutions Pvt Ltd",
+      "invoiceDate": "2025-11-05",
+      "dueDate": "2025-12-05",
+      "currency": "USD",
+      "subTotal": 95000.00,
+      "taxAmount": 9500.00,
+      "grandTotal": 104500.00,
+      "amountPaid": 50000.00,
+      "balanceDue": 54500.00,
+      "items": [
+        {
+          "description": "AI Model Development",
+          "quantity": 1,
+          "unitPrice": 50000.00,
+          "taxRate": 10.00,
+          "total": 55000.00
+        },
+        {
+          "description": "Data Integration and API",
+          "quantity": 1,
+          "unitPrice": 45000.00,
+          "taxRate": 10.00,
+          "total": 49500.00
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "invoiceNumber": "INV-2025-002",
+      "poNumber": "PO-2025-002",
+      "clientName": "BlueOcean Industries",
+      "companyName": "Freelance Solutions Pvt Ltd",
+      "invoiceDate": "2025-11-10",
+      "dueDate": "2025-12-10",
+      "currency": "EUR",
+      "subTotal": 80000.00,
+      "taxAmount": 16000.00,
+      "grandTotal": 96000.00,
+      "amountPaid": 0.00,
+      "balanceDue": 96000.00,
+      "items": [
+        {
+          "description": "Frontend Development (Angular)",
+          "quantity": 1,
+          "unitPrice": 40000.00,
+          "taxRate": 20.00,
+          "total": 48000.00
+        },
+        {
+          "description": "Backend Development (Spring Boot)",
+          "quantity": 1,
+          "unitPrice": 40000.00,
+          "taxRate": 20.00,
+          "total": 48000.00
+        }
+      ]
+    }
+  ]
+}
